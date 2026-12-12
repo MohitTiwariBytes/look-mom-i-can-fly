@@ -1,14 +1,46 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import ReactLenis from "lenis/react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const helveticaNeue = localFont({
+  variable: "--font-helvetica-neue",
+  display: "swap",
+  src: [
+    {
+      path: "../Assets/Fonts/HelveticaNeue/woff2/HelveticaNeueRoman.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../Assets/Fonts/HelveticaNeue/woff2/HelveticaNeueMedium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../Assets/Fonts/HelveticaNeue/woff2/HelveticaNeueBold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+});
+
+const helveticaNowDisplay = localFont({
+  variable: "--font-helvetica-now-display",
+  display: "swap",
+  src: [
+    {
+      path: "../Assets/Fonts/HelveticaNowDisplay/HelveticaNowDisplay-ExtraBold.ttf",
+      weight: "800",
+      style: "normal",
+    },
+  ],
 });
 
 export const metadata = {
@@ -18,8 +50,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${helveticaNeue.variable} ${helveticaNowDisplay.variable}`}
+    >
+      <body>
+        <ReactLenis root>{children}</ReactLenis>
+      </body>
     </html>
   );
 }
