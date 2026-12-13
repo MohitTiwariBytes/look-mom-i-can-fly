@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import "./ChapterName.css";
 import gsap from "gsap";
 import Clouds from "@/Components/Clouds/Clouds";
+import { useLenis } from "lenis/react";
 
 const FLIGHT_COLORS = {
   cloudColor: "#82A0B2",
@@ -36,26 +37,31 @@ export const DEFAULT_CLOUD_SETTINGS = {
   skyTint: 0.5, // how much the sky colour bleeds into the clouds (0 - 1)
 };
 
-// How far outside the viewport the clouds get mounted / unmounted.
-// "100% 0px" = one full screen height above and below the viewport, so the
-// clouds are already running before this section scrolls back into view.
 const CLOUDS_ROOT_MARGIN = "100% 0px";
 
 export default function Chapter1Name() {
+  const lenis = useLenis();
   const sectionRef = useRef(null);
   // Starts mounted: this section is at the top of the page
   const [cloudsMounted, setCloudsMounted] = useState(true);
 
   useEffect(() => {
+    if (!lenis) return;
+
+    lenis.resize();
+
     const el = sectionRef.current;
     if (!el) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => setCloudsMounted(entry.isIntersecting),
       { rootMargin: CLOUDS_ROOT_MARGIN },
     );
+
     observer.observe(el);
+
     return () => observer.disconnect();
-  }, []);
+  }, [lenis]);
 
   return (
     <div className="main-chapter1-name" ref={sectionRef}>
